@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hot Beans Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #333;
+      color: #fff;
+      padding: 10px;
+      z-index: 1000;
+    }
+    header h1 {
+      display: inline-block;
+      margin-left: 20px;
+    }
+    nav {
+      float: right;
+      margin-right: 20px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      display: inline;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+    }
+    .content {
+      padding-top: 70px;
+    }
+    section {
+      padding: 20px;
+    }
+    .courses, .trainees {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .course-box, .trainee-box {
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      background: #f2f2f2;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    form label {
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    form input[type="submit"] {
+      background-color: #333;
+      color: #fff;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      background-color: #333;
+      color: #fff;
+      padding: 15px;
+    }
+  </style>
+  <script>
+    function showError(id, message) {
+      document.getElementById(id + "-error").textContent = message;
+    }
+
+    function clearErrors() {
+      document.querySelectorAll(".error").forEach(e => e.textContent = "");
+    }
+
+    function validateForm(event) {
+      event.preventDefault();
+      clearErrors();
+      let valid = true;
+
+      const namePattern = /^[A-Za-z]+$/;
+      const phonePattern = /^[0-9]+$/;
+      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+      const fields = [
+        { id: 'fname', valid: v => v && namePattern.test(v), msg: 'First name is required and must be letters only.' },
+        { id: 'sname', valid: v => v && namePattern.test(v), msg: 'Surname is required and must be letters only.' },
+        { id: 'email', valid: v => v && emailPattern.test(v), msg: 'Enter a valid email address.' },
+        { id: 'phone', valid: v => v && phonePattern.test(v), msg: 'Phone must contain only numbers.' },
+        { id: 'dob', valid: v => v, msg: 'Date of birth is required.' },
+        { id: 'address', valid: v => v, msg: 'Address is required.' },
+        { id: 'message', valid: v => v, msg: 'Message cannot be empty.' }
+      ];
+
+      fields.forEach(field => {
+        const value = document.getElementById(field.id).value.trim();
+        if (!field.valid(value)) {
+          showError(field.id, field.msg);
+          valid = false;
+        }
+      });
+
+      if (valid) {
+        alert("Thank you, you have submitted the form.");
+        document.getElementById("appForm").reset();
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Hot Beans Web</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#trainees">Our Team</a></li>
+        <li><a href="#apply">Apply</a></li>
+        <li><a href="#form">Application Form</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="content">
+    <section id="home">
+      <h2>About Us</h2>
+      <p>Hot Beans Web is a creative and inclusive web development company focused on helping junior developers grow their skills and confidence. We build websites for real businesses and give trainees the chance to work on live projects with support from experienced mentors. Our team values learning, teamwork, and innovation.</p>
+
+      <h2>Our Vision</h2>
+      <p>Our goal is to create a space where beginner developers can grow, explore new ideas, and gain real experience. We believe in equal opportunities and giving everyone a chance to shine. At Hot Beans Web, we want to help shape the future of web development by supporting young talent at every stage.</p>
+    </section>
+
+    <section id="courses">
+      <h2>Courses</h2>
+      <div class="courses">
+        <div class="course-box">
+          <h3><a href="https://www.khanacademy.org" target="_blank">Khan Academy</a></h3>
+          <p>Free lessons on web development, great for beginners.</p>
+        </div>
+        <div class="course-box">
+          <h3><a href="https://www.codecademy.com" target="_blank">Codecademy</a></h3>
+          <p>Interactive tutorials to learn HTML, CSS and JavaScript.</p>
+        </div>
+        <div class="course-box">
+          <h3><a href="https://www.w3schools.com" target="_blank">W3Schools</a></h3>
+          <p>Simple code examples and references, beginner-friendly.</p>
+        </div>
+        <div class="course-box">
+          <h3><a href="https://www.futurelearn.com" target="_blank">FutureLearn</a></h3>
+          <p>University-supported beginner web dev courses to build skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainees">
+      <h2>Our Team – Current Trainees</h2>
+      <div class="trainees">
+        <div class="trainee-box">
+          <h4>Ali Hussain</h4>
+          <p>Skills: HTML, CSS, beginner JavaScript</p>
+          <p>Currently helping build a portfolio gallery page for clients.</p>
+        </div>
+        <div class="trainee-box">
+          <h4>Alex Turner</h4>
+          <p>Skills: Responsive Design, Forms, Accessibility</p>
+          <p>Working on mobile layouts for the recruitment site.</p>
+        </div>
+        <div class="trainee-box">
+          <h4>John Mills</h4>
+          <p>Skills: JavaScript, DOM Manipulation</p>
+          <p>Building interactive elements like sliders and tabs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <h2>Job Requirements</h2>
+      <ul>
+        <li>Basic knowledge of HTML, CSS and JavaScript</li>
+        <li>Willing to learn and work in a team</li>
+        <li>Good communication skills</li>
+        <li>Portfolio or completed projects is a bonus</li>
+      </ul>
+
+      <h3>Benefits of Working at Hot Beans Web</h3>
+      <p>You get hands-on experience with real projects. We offer support through mentors, flexible working, and free access to learning platforms. It's a fun and encouraging place to start your career.</p>
+    </section>
+
+    <section id="form">
+      <h2>Application Form</h2>
+      <form id="appForm" onsubmit="validateForm(event)">
+        <label for="fname">First Name:</label>
+        <input type="text" id="fname" />
+        <div id="fname-error" class="error"></div>
+
+        <label for="sname">Surname:</label>
+        <input type="text" id="sname" />
+        <div id="sname-error" class="error"></div>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+        <div id="email-error" class="error"></div>
+
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+          <option value="">Select</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" name="phone" required />
+        <div id="phone-error" class="error"></div>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required />
+        <div id="dob-error" class="error"></div>
+
+        <label for="address">Address:</label>
+        <input type="text" id="address" name="address" required />
+        <div id="address-error" class="error"></div>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <div id="message-error" class="error"></div>
+
+        <input type="submit" value="Submit">
+      </form>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form>
+        <label for="cfname">First Name:</label>
+        <input type="text" id="cfname" name="cfname" required>
+
+        <label for="clname">Last Name:</label>
+        <input type="text" id="clname" name="clname" required>
+
+        <label for="cemail">Email:</label>
+        <input type="email" id="cemail" name="cemail" required>
+
+        <label for="cmessage">Message:</label>
+        <textarea id="cmessage" name="cmessage" rows="4" required></textarea>
+
+        <input type="submit" value="Send">
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Hot Beans Web. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
